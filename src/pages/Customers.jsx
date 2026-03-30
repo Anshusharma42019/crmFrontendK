@@ -91,22 +91,24 @@ const Customers = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
-            <tr>{['Name','Phone','Age','Pincode','Price','Staff','Date','Actions'].map(h => (
+            <tr>{['Name','Phone','Age','Address','Pincode','Price','Remarks','Staff','Date','Actions'].map(h => (
               <th key={h} className="px-4 py-3 text-left font-medium">{h}</th>
             ))}</tr>
           </thead>
           <tbody className="divide-y dark:divide-gray-700">
             {loading ? (
-              <tr><td colSpan={8} className="text-center py-10 text-gray-400">Loading...</td></tr>
+              <tr><td colSpan={10} className="text-center py-10 text-gray-400">Loading...</td></tr>
             ) : data.customers.length === 0 ? (
-              <tr><td colSpan={8} className="text-center py-10 text-gray-400">No customers found</td></tr>
+              <tr><td colSpan={10} className="text-center py-10 text-gray-400">No customers found</td></tr>
             ) : data.customers.map(c => (
               <tr key={c._id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50">
                 <td className="px-4 py-3 font-medium text-gray-800 dark:text-white">{c.name}</td>
                 <td className="px-4 py-3 text-gray-600 dark:text-gray-300">{c.phone}</td>
                 <td className="px-4 py-3 text-gray-600 dark:text-gray-300">{c.age || '-'}</td>
+                <td className="px-4 py-3 text-gray-600 dark:text-gray-300">{c.address || '-'}</td>
                 <td className="px-4 py-3 text-gray-600 dark:text-gray-300">{c.pincode || '-'}</td>
                 <td className="px-4 py-3 text-gray-600 dark:text-gray-300">₹{c.price || 0}</td>
+                <td className="px-4 py-3 text-gray-600 dark:text-gray-300">{c.remarks || '-'}</td>
                 <td className="px-4 py-3 text-gray-600 dark:text-gray-300">{c.assignedStaff?.name || '-'}</td>
                 <td className="px-4 py-3 text-gray-500 dark:text-gray-400">{formatDate(c.createdAt)}</td>
                 <td className="px-4 py-3">
