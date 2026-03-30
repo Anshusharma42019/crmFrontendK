@@ -17,7 +17,6 @@ const Customers = () => {
   const [modal, setModal] = useState(null); // null | 'add' | 'edit'
   const [selected, setSelected] = useState(null);
   const [form, setForm] = useState(EMPTY);
-  const [files, setFiles] = useState([]);
   const [staffList, setStaffList] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -33,17 +32,14 @@ const Customers = () => {
   useEffect(() => { fetchCustomers(); }, [fetchCustomers]);
   useEffect(() => { api.get('/users').then(r => setStaffList(r.data)); }, []);
 
-  const openAdd = () => { setForm(EMPTY); setFiles([]); setModal('add'); };
+  const openAdd = () => { setForm(EMPTY); setModal('add'); };
   const openEdit = (c) => { setSelected(c); setForm({ name: c.name, phone: c.phone, age: c.age || '', address: c.address || '', pincode: c.pincode || '', price: c.price || '', remarks: c.remarks || '', assignedStaff: c.assignedStaff?._id || '' }); setModal('edit'); };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       if (modal === 'add') {
-        const fd = new FormData();
-        Object.entries(form).forEach(([k, v]) => fd.append(k, v));
-        files.forEach(f => fd.append('images', f));
-        await api.post('/customers', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+        await api.post('/customers', form);
         toast.success('Customer added');
       } else {
         await api.put(`/customers/${selected._id}`, form);
@@ -145,13 +141,6 @@ const Customers = () => {
                 {staffList.map(s => <option key={s._id} value={s._id}>{s.name}</option>)}
               </select>
             </div>
-            {modal === 'add' && (
-              <div>
-                <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Images</label>
-                <input type="file" multiple accept="image/*" onChange={e => setFiles(Array.from(e.target.files))}
-                  className="w-full text-sm text-gray-500 dark:text-gray-400" />
-              </div>
-            )}
             <div className="flex gap-3 pt-2">
               <button type="submit" className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-medium">
                 {modal === 'add' ? 'Add Customer' : 'Save Changes'}

@@ -6,6 +6,7 @@ import StatCard from '../components/StatCard';
 import { formatDate, STATUS_COLORS } from '../utils/helpers';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
+import { CheckCircle, CalendarDays, Package, RotateCcw } from 'lucide-react';
 
 const DELIVERY_STATUSES = ['Order Created','In Transit','Out For Delivery','Delivered','Undelivered','Attempt 1','Attempt 2','Attempt 3','RTO'];
 
@@ -53,10 +54,10 @@ const Deliveries = () => {
 
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <StatCard title="Today Delivered" value={stats.todayDelivered} icon="✅" color="bg-green-500" />
-          <StatCard title="Yesterday" value={stats.yesterdayDelivered} icon="📅" color="bg-blue-500" />
-          <StatCard title="Monthly" value={stats.monthDelivered} icon="📦" color="bg-indigo-500" />
-          <StatCard title="RTO %" value={`${stats.rtoPercent}%`} icon="↩️" color="bg-red-500" />
+          <StatCard title="Today Delivered" value={stats.todayDelivered} icon={CheckCircle} color="bg-green-500" />
+          <StatCard title="Yesterday" value={stats.yesterdayDelivered} icon={CalendarDays} color="bg-blue-500" />
+          <StatCard title="Monthly" value={stats.monthDelivered} icon={Package} color="bg-indigo-500" />
+          <StatCard title="RTO %" value={`${stats.rtoPercent}%`} icon={RotateCcw} color="bg-red-500" />
         </div>
       )}
 
